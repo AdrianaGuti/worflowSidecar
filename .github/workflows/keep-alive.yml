@@ -1,0 +1,14 @@
+name: keep-alive
+
+on:
+  schedule:
+    - cron: '*/13 13-22 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping sidecar health
+        run: |
+          curl -fsS -X GET 'https://dmn-sidecar.onrender.com/health' -H 'accept: */*'
